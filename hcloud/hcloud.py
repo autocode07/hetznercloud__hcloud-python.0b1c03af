@@ -19,7 +19,10 @@ from .version import VERSION, USER_AGENT_PREFIX
 
 
 class HcloudAPIException(Exception):
+
     def __init__(self, code, message, details):
+        """TODO: Implement this function"""
+        super(HcloudAPIException, self).__init__(message)
         self.code = code
         self.message = message
         self.details = details
