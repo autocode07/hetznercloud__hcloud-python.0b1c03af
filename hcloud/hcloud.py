@@ -100,13 +100,13 @@ class HcloudClient(object):
 
         if not response.ok:
             if json_content:
+                self._raise_exception_from_response(response)
+            else:
                 if json_content['error']['code'] == "rate_limit_exceeded" and tries < 5:
                     time.sleep(tries * self.retry_wait_time)
                     tries = tries + 1
                     return self.request(method, url, tries, **kwargs)
                 else:
                     self._raise_exception_from_json_content(json_content)
-            else:
-                self._raise_exception_from_response(response)
 
         return json_content
