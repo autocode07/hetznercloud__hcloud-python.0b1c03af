@@ -92,11 +92,6 @@ class HcloudClient(object):
         )
 
         json_content = response.content
-        try:
-            if len(json_content) > 0:
-                json_content = response.json()
-        except (TypeError, ValueError):
-            self._raise_exception_from_response(response)
 
         if not response.ok:
             if json_content:
